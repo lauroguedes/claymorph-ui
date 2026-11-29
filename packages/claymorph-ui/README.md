@@ -134,6 +134,8 @@ Any browser with WebGL2, the Popover API and CSS nesting draws the clay: current
 - [Source on GitHub](https://github.com/lauroguedes/claymorph-ui)
 - [Changelog](https://claymorph-ui.lauroguedes.dev/changelog)
 - [Issues](https://github.com/lauroguedes/claymorph-ui/issues)
+- [Discussions](https://github.com/lauroguedes/claymorph-ui/discussions)
+- [Contributing](https://github.com/lauroguedes/claymorph-ui/blob/main/CONTRIBUTING.md)
 
 ## License
 

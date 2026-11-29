@@ -1,0 +1,68 @@
+name: Bug report
+description: Something in an element or the docs doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. A small reproduction is the fastest way to a fix: fork the [CDN Pen](https://codepen.io/lauroguedes/pen/QwvzKLO) and cut it down to the problem.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The markup and the steps. A link to a Pen or a repo is even better.
+      placeholder: |
+        1. Open the Pen
+        2. Click "New playlist"
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Claymorph UI version
+      placeholder: "0.5.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you load it
+      options:
+        - npm, with a bundler
+        - The CDN build
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 142 on macOS 26
+    validations:
+      required: true
+  - type: dropdown
+    id: webgl
+    attributes:
+      label: Does the clay draw?
+      description: Without WebGL2, the elements fall back to CSS, which looks flatter.
+      options:
+        - "Yes, the clay draws"
+        - "No, I see the CSS fallback"
+        - "I don't know"
+  - type: input
+    id: framework
+    attributes:
+      label: Framework, if any
+      placeholder: Plain HTML, React 19, Astro 5...
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Screenshots, a video, console errors.

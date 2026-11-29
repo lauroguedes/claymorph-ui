@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/lauroguedes/claymorph-ui/discussions/categories/q-a
+    about: How to use an element, theming, frameworks. Answers there help the next person too.
+  - name: Share what you built
+    url: https://github.com/lauroguedes/claymorph-ui/discussions/categories/show-and-tell
+    about: A page, an app or a Pen made with Claymorph UI.
+  - name: Read the docs
+    url: https://claymorph-ui.lauroguedes.dev/docs/introduction
+    about: Every element, with live demos and their code.

@@ -1,0 +1,33 @@
+name: Feature or component
+description: A new element, an option for an existing one, or a clay effect.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a loose idea, [Ideas](https://github.com/lauroguedes/claymorph-ui/discussions/categories/ideas) is a good first stop. Open an issue here when you know what you'd like to build or use.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The interface you're building, and what's missing for it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+      description: How it would look and behave. For a new element, the ui-sdk part it would wrap, the markup you'd write, and a verb for its name, like Press, Pour or Lift.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've tried
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Building it
+      options:
+        - label: I'd like to open the pull request myself.

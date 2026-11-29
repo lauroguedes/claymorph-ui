@@ -148,6 +148,10 @@ npm run build:lib   # the npm package, in packages/claymorph-ui/dist/
 
 Social cards and icons are drawn with the clay engine itself: with `npm run dev` running, open `/og.html?save` to redraw them into `public/`.
 
+## Contributing
+
+Issues, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the setup, the rules the code follows and what a pull request needs, then pick a [good first issue](https://github.com/lauroguedes/claymorph-ui/contribute). Questions and things you built go to [Discussions](https://github.com/lauroguedes/claymorph-ui/discussions).
+
 ## Releasing
 
 Add the release to `RELEASES` in `src/site/content.ts`, which sets the package version, then push a matching tag:
