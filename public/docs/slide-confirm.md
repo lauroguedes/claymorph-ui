@@ -64,6 +64,35 @@ document.querySelector("clay-slide-confirm")!.action = () =>
   fetch("/api/history", { method: "DELETE" })
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-slide-confirm>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-slide-confirm smooth color="rose" pending-label="Deleting…" success-label="History deleted" reset-after="2400">
+  <ui-slider aria-label="Slide to delete history">
+    <ui-slider-control>
+      <ui-slider-track>
+        <ui-slider-indicator></ui-slider-indicator>
+        <ui-slider-thumb></ui-slider-thumb>
+      </ui-slider-track>
+    </ui-slider-control>
+  </ui-slider>
+</clay-slide-confirm>
+```
+
+```ts
+import type { ClaySlideConfirm } from "claymorph-ui/slide-confirm"
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export default function setup(root: HTMLElement) {
+  root.querySelector<ClaySlideConfirm>("clay-slide-confirm")!.action = () => wait(1400)
+}
+```
+
 ## API reference
 
 ### Attributes

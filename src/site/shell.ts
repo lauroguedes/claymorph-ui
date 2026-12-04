@@ -133,7 +133,7 @@ function route(path: string): View {
     return {
       path: clean,
       title: `Playground · ${SITE.name}`,
-      description: `Tune ${SITE.name}'s clay live: light, sheen, grain, shadows and motion, then copy the values into your app.`,
+      description: `Tune ${SITE.name}'s clay live: texture, form, light, sheen, shadows and motion, then apply the config to your whole app with one call.`,
       card: { eyebrow: "Playground", heading: "Tune the clay" },
       og: "playground",
       body: playground(),

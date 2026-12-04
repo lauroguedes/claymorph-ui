@@ -176,6 +176,37 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-combobox>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-combobox smooth>
+  <ui-combobox>
+    <ui-combobox-label>Genre</ui-combobox-label>
+    <div>
+      <ui-combobox-input><input placeholder="Search genres" /></ui-combobox-input>
+      <ui-combobox-trigger><button aria-label="Show genres"></button></ui-combobox-trigger>
+    </div>
+    <ui-combobox-content hidden>
+      <ui-combobox-empty>No genres found.</ui-combobox-empty>
+      <ui-combobox-list>
+        <ui-combobox-item value="ambient">Ambient</ui-combobox-item>
+        <ui-combobox-item value="bossa-nova">Bossa nova</ui-combobox-item>
+        <ui-combobox-item value="disco">Disco</ui-combobox-item>
+        <ui-combobox-item value="drum-bass">Drum and bass</ui-combobox-item>
+        <ui-combobox-item value="folk">Folk</ui-combobox-item>
+        <ui-combobox-item value="funk">Funk</ui-combobox-item>
+        <ui-combobox-item value="hip-hop">Hip-hop</ui-combobox-item>
+        <ui-combobox-item value="house">House</ui-combobox-item>
+      </ui-combobox-list>
+    </ui-combobox-content>
+  </ui-combobox>
+</clay-combobox>
+```
+
 ## API reference
 
 ### Attributes
@@ -391,6 +422,45 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-command>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-command smooth>
+  <ui-command>
+    <div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+      <ui-command-input><input aria-label="Search commands" placeholder="Type a command or search…" /></ui-command-input>
+    </div>
+    <ui-command-empty>No commands found.</ui-command-empty>
+    <ui-command-list>
+      <ui-command-group>
+        <ui-command-group-label>Playback</ui-command-group-label>
+        <ui-command-item value="play"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></ui-command-item-icon>Play or pause</ui-command-item>
+        <ui-command-item value="shuffle"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg></ui-command-item-icon>Shuffle the queue</ui-command-item>
+        <ui-command-item value="repeat"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" /></svg></ui-command-item-icon>Repeat this song</ui-command-item>
+      </ui-command-group>
+      <ui-command-separator></ui-command-separator>
+      <ui-command-group>
+        <ui-command-group-label>Go to</ui-command-group-label>
+        <ui-command-item value="library"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg></ui-command-item-icon>Library</ui-command-item>
+        <ui-command-item value="playlists"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H3" /><path d="M11 12H3" /><path d="M11 19H3" /><path d="M21 16V5" /><circle cx="18" cy="16" r="3" /></svg></ui-command-item-icon>Playlists</ui-command-item>
+        <ui-command-item value="liked"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></ui-command-item-icon>Liked songs</ui-command-item>
+        <ui-command-item value="settings"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></ui-command-item-icon>Settings</ui-command-item>
+      </ui-command-group>
+      <ui-command-separator></ui-command-separator>
+      <ui-command-group>
+        <ui-command-group-label>Appearance</ui-command-group-label>
+        <ui-command-item value="theme"><ui-command-item-icon><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg></ui-command-item-icon>Switch the theme</ui-command-item>
+      </ui-command-group>
+    </ui-command-list>
+  </ui-command>
+</clay-command>
+```
+
 ## API reference
 
 ### Attributes
@@ -482,6 +552,29 @@ Listen for `action` on `<ui-button>`, as with any ui-sdk button. `event.detail.w
 
 `size` is `sm`, `md`, `lg` or `xl`. `shape="rounded"` trades the pill for soft corners.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-button>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-button smooth color="teal">
+    <ui-button><button>Get started</button></ui-button>
+  </clay-button>
+  <clay-button smooth>
+    <ui-button><button>Learn more</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="lilac">
+    <ui-button><button>Invite</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="peach">
+    <ui-button><button>Share</button></ui-button>
+  </clay-button>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -489,6 +582,7 @@ Listen for `action` on `<ui-button>`, as with any ui-sdk button. `event.detail.w
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 | `size` | `sm \| md \| lg \| xl` | `md` | Height: 36, 44, 52 or 64 px. |
 | `shape` | `pill \| rounded` | `pill` | Pill ends or soft corners. |
 | `icon` | `boolean` | — | Makes it square, for an icon-only button. Give the button an `aria-label`. |
@@ -596,6 +690,29 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-action-button>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-action-button smooth color="teal" pending-label="Deploying…" success-label="Deployed">
+  <ui-button><button>Deploy</button></ui-button>
+</clay-action-button>
+```
+
+```ts
+import type { ClayActionButton } from "claymorph-ui/action-button"
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export default function setup(root: HTMLElement) {
+  const deploy = root.querySelector<ClayActionButton>("clay-action-button")!
+  deploy.action = () => wait(1600)
+}
+```
+
 ## API reference
 
 ### Attributes
@@ -603,6 +720,7 @@ export default function setup(root: HTMLElement) {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 | `size` | `sm \| md \| lg` | `md` | Height: 40, 48 or 56 px. |
 | `pending-label` | `string` | `Working…` | Shown and announced while the action runs. |
 | `success-label` | `string` | `Done` | Shown and announced when it resolves. |
@@ -690,6 +808,37 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 
 Start it on with `default-pressed` on `<ui-toggle>`, and listen for `pressedchange` there. A text toggle needs no `icon`.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-toggle>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-toggle smooth icon color="rose">
+    <ui-toggle default-pressed>
+      <button aria-label="Like"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></button>
+    </ui-toggle>
+  </clay-toggle>
+  <clay-toggle smooth icon color="sky">
+    <ui-toggle>
+      <button aria-label="Shuffle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></button>
+    </ui-toggle>
+  </clay-toggle>
+  <clay-toggle smooth icon color="lilac">
+    <ui-toggle>
+      <button aria-label="Repeat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </ui-toggle>
+  </clay-toggle>
+  <clay-toggle smooth color="teal">
+    <ui-toggle>
+      <button>Follow</button>
+    </ui-toggle>
+  </clay-toggle>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -776,6 +925,25 @@ Put `ui-toggle` buttons in the group and the pressed ones sink into wells of the
 </clay-button-group>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-button-group>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-button-group smooth aria-label="Playback" color="sky">
+  <ui-button><button aria-label="Previous track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M3 20V4"/></svg></button></ui-button>
+  <ui-button><button aria-label="Play"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button></ui-button>
+  <ui-button><button aria-label="Next track"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4v16"/><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/></svg></button></ui-button>
+</clay-button-group>
+<clay-button-group smooth aria-label="Message">
+  <ui-button><button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>Archive</button></ui-button>
+  <ui-button><button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>Report</button></ui-button>
+  <ui-button><button aria-label="More"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></ui-button>
+</clay-button-group>
+```
+
 ## API reference
 
 ### Attributes
@@ -858,6 +1026,35 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 ```ts
 document.querySelector("clay-slide-confirm")!.action = () =>
   fetch("/api/history", { method: "DELETE" })
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-slide-confirm>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-slide-confirm smooth color="rose" pending-label="Deleting…" success-label="History deleted" reset-after="2400">
+  <ui-slider aria-label="Slide to delete history">
+    <ui-slider-control>
+      <ui-slider-track>
+        <ui-slider-indicator></ui-slider-indicator>
+        <ui-slider-thumb></ui-slider-thumb>
+      </ui-slider-track>
+    </ui-slider-control>
+  </ui-slider>
+</clay-slide-confirm>
+```
+
+```ts
+import type { ClaySlideConfirm } from "claymorph-ui/slide-confirm"
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export default function setup(root: HTMLElement) {
+  root.querySelector<ClaySlideConfirm>("clay-slide-confirm")!.action = () => wait(1400)
+}
 ```
 
 ## API reference
@@ -964,6 +1161,37 @@ With `attached`, put the `ui-field-label` and `ui-field-description` inside `<cl
 </ui-field>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-input>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-input smooth>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+  <ui-input-group>
+    <ui-input><input type="search" aria-label="Search songs and artists" placeholder="Search songs, artists…" /></ui-input>
+    <ui-input-clear><button type="button" aria-label="Clear search"></button></ui-input-clear>
+  </ui-input-group>
+</clay-input>
+<ui-field>
+  <ui-field-label>Email</ui-field-label>
+  <clay-input smooth>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+    <ui-input><input type="email" required placeholder="you@example.com" /></ui-input>
+  </clay-input>
+  <ui-field-description>We'll send your weekly mix here.</ui-field-description>
+</ui-field>
+<ui-field>
+  <clay-input smooth attached>
+    <ui-field-label>Display name</ui-field-label>
+    <ui-input><input value="Aryan" required /></ui-input>
+    <ui-field-description>Shown on mixes you share.</ui-field-description>
+  </clay-input>
+</ui-field>
+```
+
 ## API reference
 
 ### Attributes
@@ -1041,6 +1269,24 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 
 Read and set `value` on `<ui-segmented-control>` and listen for `valuechange`. The bead follows every change, including ones made from code or by an agent.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-segmented>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-segmented smooth>
+  <ui-segmented-control aria-label="Range" default-value="week">
+    <ui-segmented-control-indicator></ui-segmented-control-indicator>
+    <ui-segmented-control-item value="day">Day</ui-segmented-control-item>
+    <ui-segmented-control-item value="week">Week</ui-segmented-control-item>
+    <ui-segmented-control-item value="month">Month</ui-segmented-control-item>
+    <ui-segmented-control-item value="year">Year</ui-segmented-control-item>
+  </ui-segmented-control>
+</clay-segmented>
+```
+
 ## API reference
 
 ### Attributes
@@ -1110,6 +1356,29 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
     <ui-switch default-checked><ui-switch-thumb></ui-switch-thumb></ui-switch>
   </clay-switch>
 </label>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-switch>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-stack">
+  <label class="demo-label">
+    Wi-Fi
+    <clay-switch smooth>
+      <ui-switch default-checked><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    </clay-switch>
+  </label>
+  <label class="demo-label">
+    Do not disturb
+    <clay-switch smooth color="lilac">
+      <ui-switch><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    </clay-switch>
+  </label>
+</div>
 ```
 
 ## API reference
@@ -1191,6 +1460,37 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </label>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-checkbox>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-stack">
+  <label class="demo-label demo-check">
+    <clay-checkbox smooth>
+      <ui-checkbox name="updates" default-checked>
+        <ui-checkbox-indicator aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+        </ui-checkbox-indicator>
+      </ui-checkbox>
+    </clay-checkbox>
+    Product updates
+  </label>
+  <label class="demo-label demo-check">
+    <clay-checkbox smooth color="peach">
+      <ui-checkbox name="digest">
+        <ui-checkbox-indicator aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+        </ui-checkbox-indicator>
+      </ui-checkbox>
+    </clay-checkbox>
+    Weekly digest
+  </label>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -1251,6 +1551,25 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
     <ui-radio-group default-value="high">
       <label><ui-radio value="normal"><ui-radio-indicator></ui-radio-indicator></ui-radio>Normal</label>
       <label><ui-radio value="high"><ui-radio-indicator></ui-radio-indicator></ui-radio>High</label>
+    </ui-radio-group>
+  </clay-radio>
+</ui-field>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-radio>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<ui-field>
+  <ui-field-label>Audio quality</ui-field-label>
+  <clay-radio smooth>
+    <ui-radio-group default-value="high">
+      <label><ui-radio value="normal"><ui-radio-indicator></ui-radio-indicator></ui-radio>Normal</label>
+      <label><ui-radio value="high"><ui-radio-indicator></ui-radio-indicator></ui-radio>High</label>
+      <label><ui-radio value="lossless"><ui-radio-indicator></ui-radio-indicator></ui-radio>Lossless</label>
     </ui-radio-group>
   </clay-radio>
 </ui-field>
@@ -1318,6 +1637,31 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 
 ```html
 <clay-slider>
+  <ui-field>
+    <ui-slider default-value="60" aria-label="Volume">
+      <div class="clay-slider-head">
+        <ui-field-label>Volume</ui-field-label>
+        <ui-slider-value></ui-slider-value>
+      </div>
+      <ui-slider-control>
+        <ui-slider-track>
+          <ui-slider-indicator></ui-slider-indicator>
+          <ui-slider-thumb></ui-slider-thumb>
+        </ui-slider-track>
+      </ui-slider-control>
+    </ui-slider>
+  </ui-field>
+</clay-slider>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-slider>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-slider smooth>
   <ui-field>
     <ui-slider default-value="60" aria-label="Volume">
       <div class="clay-slider-head">
@@ -1473,6 +1817,27 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-select>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-select smooth>
+  <ui-select default-value="week">
+    <ui-select-label>Period</ui-select-label>
+    <ui-select-trigger><button><ui-select-value></ui-select-value></button></ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="day">Today</ui-select-item>
+      <ui-select-item value="week">This week</ui-select-item>
+      <ui-select-item value="month">This month</ui-select-item>
+      <ui-select-item value="year">This year</ui-select-item>
+    </ui-select-content>
+  </ui-select>
+</clay-select>
+```
+
 ## API reference
 
 ### Attributes
@@ -1560,6 +1925,27 @@ Set `orientation="vertical"` on `<ui-tabs>`. The list becomes a column and Up an
     <ui-tabs-panel value="general">Language, region and the page you start on.</ui-tabs-panel>
     <ui-tabs-panel value="playback">Crossfade, gapless playback and audio quality.</ui-tabs-panel>
     <ui-tabs-panel value="privacy">Who can see what you listen to.</ui-tabs-panel>
+  </ui-tabs>
+</clay-tabs>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-tabs>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-tabs smooth>
+  <ui-tabs default-value="songs">
+    <ui-tabs-list aria-label="Library">
+      <ui-tabs-tab value="songs"><button type="button">Songs</button></ui-tabs-tab>
+      <ui-tabs-tab value="albums"><button type="button">Albums</button></ui-tabs-tab>
+      <ui-tabs-tab value="podcasts"><button type="button">Podcasts</button></ui-tabs-tab>
+    </ui-tabs-list>
+    <ui-tabs-panel value="songs">312 songs, synced to this device.</ui-tabs-panel>
+    <ui-tabs-panel value="albums">24 albums from 18 artists.</ui-tabs-panel>
+    <ui-tabs-panel value="podcasts">8 shows you follow, 3 new episodes.</ui-tabs-panel>
   </ui-tabs>
 </clay-tabs>
 ```
@@ -1716,6 +2102,38 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-menu>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-menu smooth>
+    <ui-menu>
+      <ui-menu-trigger><button>Track options</button></ui-menu-trigger>
+      <ui-menu-content>
+        <ui-menu-item value="rename"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Rename</ui-menu-item>
+        <ui-menu-item value="duplicate"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Duplicate</ui-menu-item>
+        <ui-menu-item value="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Share</ui-menu-item>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-item value="delete" variant="danger"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</ui-menu-item>
+      </ui-menu-content>
+    </ui-menu>
+  </clay-menu>
+  <clay-menu smooth icon color="lilac">
+    <ui-menu>
+      <ui-menu-trigger><button aria-label="More actions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></ui-menu-trigger>
+      <ui-menu-content>
+        <ui-menu-checkbox-item value="pinned">Pinned</ui-menu-checkbox-item>
+        <ui-menu-checkbox-item value="muted">Muted</ui-menu-checkbox-item>
+      </ui-menu-content>
+    </ui-menu>
+  </clay-menu>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -1869,6 +2287,32 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-popover>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-popover smooth color="teal">
+  <ui-popover>
+    <ui-popover-trigger><button><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>Share</button></ui-popover-trigger>
+    <ui-popover-content>
+      <ui-popover-title>Share this playlist</ui-popover-title>
+      <ui-popover-description>Anyone with the link can listen.</ui-popover-description>
+      <clay-input smooth size="sm">
+        <ui-input><input aria-label="Playlist link" value="clay.fm/p/chill-vibes" readonly /></ui-input>
+      </clay-input>
+      <div class="clay-actions">
+        <clay-button smooth size="sm" color="teal">
+          <ui-popover-close><button>Copy link</button></ui-popover-close>
+        </clay-button>
+      </div>
+    </ui-popover-content>
+  </ui-popover>
+</clay-popover>
+```
+
 ## API reference
 
 ### Attributes
@@ -1967,6 +2411,29 @@ With `attached`, the dialog grows out of the button that opened it, moving like 
       <div class="clay-actions">
         <clay-button><ui-dialog-close><button>Cancel</button></ui-dialog-close></clay-button>
         <clay-button color="teal"><ui-dialog-close><button>Create</button></ui-dialog-close></clay-button>
+      </div>
+    </ui-dialog-content>
+  </ui-dialog>
+</clay-dialog>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-dialog>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-dialog smooth>
+  <ui-dialog>
+    <ui-dialog-trigger><button>Clear history</button></ui-dialog-trigger>
+    <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+    <ui-dialog-content hidden>
+      <ui-dialog-title>Clear listening history?</ui-dialog-title>
+      <ui-dialog-description>Your recommendations will start from scratch. This can't be undone.</ui-dialog-description>
+      <div class="clay-actions">
+        <clay-button smooth><ui-dialog-close><button>Keep it</button></ui-dialog-close></clay-button>
+        <clay-button smooth color="rose"><ui-dialog-close><button>Clear history</button></ui-dialog-close></clay-button>
       </div>
     </ui-dialog-content>
   </ui-dialog>
@@ -2160,6 +2627,41 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-tooltip>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-tooltip smooth>
+    <ui-tooltip>
+      <clay-button smooth icon color="rose">
+        <ui-tooltip-trigger>
+          <button aria-label="Like">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+          </button>
+        </ui-tooltip-trigger>
+      </clay-button>
+      <ui-tooltip-content>Add to favorites</ui-tooltip-content>
+    </ui-tooltip>
+  </clay-tooltip>
+  <clay-tooltip smooth color="teal">
+    <ui-tooltip>
+      <clay-button smooth icon>
+        <ui-tooltip-trigger>
+          <button aria-label="Repeat">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </ui-tooltip-trigger>
+      </clay-button>
+      <ui-tooltip-content side="bottom">Repeat one</ui-tooltip-content>
+    </ui-tooltip>
+  </clay-tooltip>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -2323,6 +2825,55 @@ export default function setup(root: HTMLElement) {
 
 > One region per page shows `toast()`. This demo gives its region a queue of its own with `createToaster()`, so it doesn't share toasts with the one above.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-toast-region>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-button smooth color="teal">
+    <ui-button><button data-toast="saved">Save playlist</button></ui-button>
+  </clay-button>
+  <clay-button smooth>
+    <ui-button><button data-toast="queue">Add to queue</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="rose">
+    <ui-button><button data-toast="error">Fail to sync</button></ui-button>
+  </clay-button>
+</div>
+
+<clay-toast-region smooth attached>
+  <ui-toast-region>
+    <template>
+      <ui-toast>
+        <ui-toast-title></ui-toast-title>
+        <ui-toast-description></ui-toast-description>
+        <ui-toast-action><button></button></ui-toast-action>
+      </ui-toast>
+    </template>
+  </ui-toast-region>
+</clay-toast-region>
+```
+
+```ts
+import { createToaster } from "claymorph-ui/toast"
+
+export default function setup(root: HTMLElement) {
+  const toast = createToaster()
+  root.querySelector<HTMLElement & { toaster: unknown }>("ui-toast-region")!.toaster = toast
+  const messages: Record<string, () => void> = {
+    saved: () => toast.success("Playlist saved", { description: "Chill Vibes · 80 songs" }),
+    queue: () => toast("Added to queue", { description: "Golden Hour plays next" }),
+    error: () => toast.error("Couldn't sync", { description: "Check your connection and try again." }),
+  }
+  root.querySelectorAll<HTMLButtonElement>("[data-toast]").forEach((button) =>
+    button.addEventListener("click", () => messages[button.dataset.toast!]!())
+  )
+}
+```
+
 ## API reference
 
 ### Element attributes
@@ -2400,6 +2951,27 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </clay-card>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-card>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-card smooth color="mint" class="demo-card">
+    <clay-badge smooth color="neutral">+16%</clay-badge>
+    <h3>Songs played</h3>
+    <p class="demo-stat">1,248</p>
+  </clay-card>
+  <clay-card smooth color="lilac" elevation="3" class="demo-card">
+    <clay-badge smooth color="neutral">7 days</clay-badge>
+    <h3>Current streak</h3>
+    <p class="demo-stat">7</p>
+  </clay-card>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -2407,6 +2979,7 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 | `elevation` | `1 \| 2 \| 3` | `2` | How far it floats: the shadow's size and offset. |
 | `radius` | `number (px)` | `28` | Corner radius of the clay. |
 | `interactive` | `boolean` | — | Swells and squashes like a button. Read once, when it connects. |
@@ -2455,6 +3028,22 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 <clay-badge color="mint">New</clay-badge>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-badge>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-badge smooth color="mint">New</clay-badge>
+  <clay-badge smooth color="butter">Beta</clay-badge>
+  <clay-badge smooth color="rose">3 alerts</clay-badge>
+  <clay-badge smooth color="sky">v0.1</clay-badge>
+  <clay-badge smooth color="ink">Pro</clay-badge>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -2462,6 +3051,7 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 
 ## Accessibility
 
@@ -2509,6 +3099,21 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
     <ui-avatar-fallback>MI</ui-avatar-fallback>
   </ui-avatar>
 </clay-avatar>
+```
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-avatar>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-avatar smooth size="sm"><ui-avatar><ui-avatar-fallback>AL</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth color="peach" status="online"><ui-avatar role="img" aria-label="Mia, online"><ui-avatar-fallback aria-hidden="true">MI</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth size="lg" color="lilac" status="away"><ui-avatar role="img" aria-label="Noah, away"><ui-avatar-fallback aria-hidden="true">NO</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth size="xl" color="mint"><ui-avatar><ui-avatar-fallback>JV</ui-avatar-fallback></ui-avatar></clay-avatar>
+</div>
 ```
 
 ## API reference
@@ -2592,6 +3197,40 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 
 Set `value` on `<ui-progress>` as the task moves. Leave it out, or set it to `null`, while how far is unknown.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-progress>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-progress smooth>
+  <ui-progress value="35">
+    <ui-progress-label>Downloading Chill Vibes</ui-progress-label>
+    <ui-progress-value></ui-progress-value>
+    <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+  </ui-progress>
+</clay-progress>
+<clay-progress smooth color="lilac">
+  <ui-progress>
+    <ui-progress-label>Connecting to speaker</ui-progress-label>
+    <ui-progress-track><ui-progress-indicator></ui-progress-indicator></ui-progress-track>
+  </ui-progress>
+</clay-progress>
+```
+
+```ts
+type Progress = HTMLElement & { value: number | null }
+
+export default function setup(root: HTMLElement) {
+  const download = root.querySelector<Progress>("ui-progress[value]")!
+  const timer = setInterval(() => {
+    if (!download.isConnected) return clearInterval(timer)
+    download.value = download.value !== null && download.value < 100 ? Math.min(100, download.value + 7) : 0
+  }, 700)
+}
+```
+
 ## API reference
 
 ### Attributes
@@ -2659,6 +3298,29 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 ```
 
 `orientation="vertical"` stands it upright: give the element a height, and the label goes under the groove. Group a row of them with `role="group"` and a name.
+
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-meter>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-meter smooth color="sky">
+  <ui-meter value="72">
+    <ui-meter-label>Storage used</ui-meter-label>
+    <ui-meter-value></ui-meter-value>
+    <ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track>
+  </ui-meter>
+</clay-meter>
+<div class="demo-bars" role="group" aria-label="Hours listened this week">
+  <clay-meter smooth orientation="vertical"><ui-meter value="2.6" max="6"><ui-meter-label>Mon</ui-meter-label><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter></clay-meter>
+  <clay-meter smooth orientation="vertical"><ui-meter value="4.2" max="6"><ui-meter-label>Tue</ui-meter-label><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter></clay-meter>
+  <clay-meter smooth orientation="vertical"><ui-meter value="3.4" max="6"><ui-meter-label>Wed</ui-meter-label><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter></clay-meter>
+  <clay-meter smooth orientation="vertical"><ui-meter value="4.9" max="6"><ui-meter-label>Thu</ui-meter-label><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter></clay-meter>
+  <clay-meter smooth orientation="vertical"><ui-meter value="3.1" max="6"><ui-meter-label>Fri</ui-meter-label><ui-meter-track><ui-meter-indicator></ui-meter-indicator></ui-meter-track></ui-meter></clay-meter>
+</div>
+```
 
 ## API reference
 

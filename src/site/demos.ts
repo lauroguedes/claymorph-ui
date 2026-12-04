@@ -1,4 +1,5 @@
 import { codeBlock } from "./code"
+import { smoothen } from "./content"
 
 // Markup and source only: this module also renders pages at build time, where the demos can't run.
 const markup = import.meta.glob<string>("./demos/*.html", { query: "?raw", import: "default", eager: true })
@@ -9,9 +10,10 @@ const source = (id: string) => scriptSource[`./demos/${id}.ts`]
 
 let previews = 0
 
-/** A stage that runs the demo, with its exact source one tab away. */
-function preview(id: string, title: string) {
-  const demo = html(id)
+/** A stage that runs the demo, with its exact source one tab away. `smooth` adds `smooth` to its clay. */
+function preview(id: string, title: string, smooth = false) {
+  const raw = html(id)
+  const demo = raw && smooth ? smoothen(raw) : raw
   if (!demo) return `<p class="missing">Missing demo: ${id}</p>`
   previews += 1
   const n = previews

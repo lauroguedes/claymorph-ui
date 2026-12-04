@@ -106,7 +106,7 @@ function block(b: Block, page: DocPage): string {
     case "note":
       return `<aside class="note">${inline(b.text)}</aside>`
     case "demo":
-      return `<div class="example">${preview(b.id, b.title)}</div>`
+      return `<div class="example">${preview(b.id, b.title, b.smooth)}</div>`
     case "code":
       return codeBlock(b.title, b.code)
     case "install":

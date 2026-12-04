@@ -5,7 +5,7 @@ import type { SurfaceOptions } from "../surface"
 
 /** Press: a button that swells under the pointer and squashes when pressed. */
 class ClayButton extends ClayElement {
-  static observedAttributes = ["color", "size", "shape"]
+  static observedAttributes = ["smooth", "color", "size", "shape"]
   protected readonly requires = "button, a"
 
   protected surfaceFor(): Array<[HTMLElement, SurfaceOptions]> {

@@ -48,6 +48,29 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </label>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-switch>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-stack">
+  <label class="demo-label">
+    Wi-Fi
+    <clay-switch smooth>
+      <ui-switch default-checked><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    </clay-switch>
+  </label>
+  <label class="demo-label">
+    Do not disturb
+    <clay-switch smooth color="lilac">
+      <ui-switch><ui-switch-thumb></ui-switch-thumb></ui-switch>
+    </clay-switch>
+  </label>
+</div>
+```
+
 ## API reference
 
 ### Attributes

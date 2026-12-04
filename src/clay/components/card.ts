@@ -7,7 +7,7 @@ const LIFT: Record<string, number> = { "1": 0.7, "2": 1.1, "3": 1.6 }
 
 /** Hold: a soft slab that holds content. `interactive` makes it swell like a button. */
 class ClayCard extends ClayElement {
-  static observedAttributes = ["color", "elevation", "radius", "interactive"]
+  static observedAttributes = ["smooth", "color", "elevation", "radius", "interactive"]
   protected readonly requires = ""
 
   attributeChangedCallback(name: string, old: string | null, value: string | null) {
@@ -77,7 +77,7 @@ const STATUS: Record<string, string> = {
 
 /** Frame: an avatar set in a clay ring, with an optional status bead melted onto it. */
 class ClayAvatar extends ClayElement {
-  static observedAttributes = ["color", "size", "status"]
+  static observedAttributes = ["smooth", "color", "size", "status"]
   protected readonly requires = "ui-avatar"
 
   protected surfaceFor(): Array<[HTMLElement, SurfaceOptions]> {

@@ -86,6 +86,29 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-action-button>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-action-button smooth color="teal" pending-label="Deploying…" success-label="Deployed">
+  <ui-button><button>Deploy</button></ui-button>
+</clay-action-button>
+```
+
+```ts
+import type { ClayActionButton } from "claymorph-ui/action-button"
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export default function setup(root: HTMLElement) {
+  const deploy = root.querySelector<ClayActionButton>("clay-action-button")!
+  deploy.action = () => wait(1600)
+}
+```
+
 ## API reference
 
 ### Attributes
@@ -93,6 +116,7 @@ export default function setup(root: HTMLElement) {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 | `size` | `sm \| md \| lg` | `md` | Height: 40, 48 or 56 px. |
 | `pending-label` | `string` | `Working…` | Shown and announced while the action runs. |
 | `success-label` | `string` | `Done` | Shown and announced when it resolves. |

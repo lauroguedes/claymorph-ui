@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import type { Plugin } from "vite"
-import { componentPages, orderedPages, SITE, type Block, type DocPage, type Row } from "../src/site/content"
+import { componentPages, orderedPages, SITE, smoothen, type Block, type DocPage, type Row } from "../src/site/content"
 
 const fence = (lang: string, code: string) => `\`\`\`${lang}\n${code.trim()}\n\`\`\``
 
@@ -30,7 +30,8 @@ function blockToMarkdown(root: string, block: Block): string {
       const html = join(demos, `${block.id}.html`)
       const ts = join(demos, `${block.id}.ts`)
       if (!existsSync(html)) throw new Error(`Unknown demo "${block.id}"`)
-      const parts = [`### ${block.title}`, fence("html", readFileSync(html, "utf8"))]
+      const markup = readFileSync(html, "utf8")
+      const parts = [`### ${block.title}`, fence("html", block.smooth ? smoothen(markup) : markup)]
       if (existsSync(ts)) parts.push(fence("ts", readFileSync(ts, "utf8")))
       return parts.join("\n\n")
     }

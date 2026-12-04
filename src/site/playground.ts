@@ -2,8 +2,9 @@ import type { ClayActionButton } from "claymorph-ui/action-button"
 // The config and engine modules themselves, not the package: the markup is also rendered at build time,
 // where the elements can't load.
 import { CLAY, CLAY_DEFAULTS, type ClayConfig } from "../clay/config"
-import { getClayEngine } from "../clay/engine"
+import { setClay } from "../clay/engine"
 import { escape } from "./code"
+import { demoHtml } from "./demos"
 
 interface Knob {
   key: keyof ClayConfig
@@ -15,6 +16,28 @@ interface Knob {
 }
 
 const GROUPS: Array<{ title: string; knobs: Knob[] }> = [
+  {
+    title: "Clay",
+    knobs: [
+      { key: "texture", label: "Texture", min: 0, max: 2, step: 0.05, hint: "0 draws everything smooth, as before 0.6" },
+      { key: "smears", label: "Smears", min: 0, max: 3, step: 0.05, hint: "Thumb smears and the lips they leave" },
+      { key: "prints", label: "Fingerprints", min: 0, max: 2, step: 0.05, hint: "Ridges inside the smears" },
+      { key: "pores", label: "Pores", min: 0, max: 2, step: 0.05, hint: "Fine grain and the odd pit" },
+      { key: "mottle", label: "Mottling", min: 0, max: 0.3, step: 0.01, hint: "Colour variation and specks" },
+      { key: "detailSize", label: "Detail size", min: 0.4, max: 3, step: 0.05, hint: "Bigger spreads the texture wider" },
+      { key: "ridge", label: "Ridge spacing", min: 0.8, max: 4, step: 0.1, hint: "Between fingerprint ridges, in px" },
+      { key: "cavity", label: "Cavities", min: 0, max: 1, step: 0.02, hint: "Shade inside smears and pits" },
+    ],
+  },
+  {
+    title: "Form",
+    knobs: [
+      { key: "wobble", label: "Wobble", min: 0, max: 4, step: 0.1, hint: "How far an outline wanders, in px" },
+      { key: "lumps", label: "Lumps", min: 0, max: 3, step: 0.1, hint: "Low bumps across the surface, in px" },
+      { key: "wall", label: "Wall", min: 0, max: 12, step: 0.5, hint: "Thickness seen below raised clay, in px" },
+      { key: "dent", label: "Press dent", min: 0, max: 2, step: 0.05, hint: "How deep a press dents the clay" },
+    ],
+  },
   {
     title: "Shape",
     knobs: [
@@ -39,7 +62,7 @@ const GROUPS: Array<{ title: string; knobs: Knob[] }> = [
       { key: "sheen", label: "Sheen", min: 0, max: 0.6, step: 0.01, hint: "Broad matte highlight" },
       { key: "sheenPower", label: "Sheen tightness", min: 2, max: 40, step: 1, hint: "Higher is a smaller highlight" },
       { key: "rim", label: "Rim", min: 0, max: 0.6, step: 0.01, hint: "Cool light on the lit edge" },
-      { key: "grain", label: "Grain", min: 0, max: 0.3, step: 0.005, hint: "Fingerprint texture" },
+      { key: "grain", label: "Grain", min: 0, max: 0.3, step: 0.005, hint: "Fingerprint noise, smooth clay only" },
     ],
   },
   {
@@ -63,7 +86,8 @@ const GROUPS: Array<{ title: string; knobs: Knob[] }> = [
   },
 ]
 
-const STORE = "clay-playground-v1"
+// v1 held the whole config from before the clay material: its values would hide the new defaults.
+const STORE = "clay-playground-v2"
 
 function load() {
   // Rendering ahead of time, there's nothing saved to load.
@@ -107,6 +131,14 @@ const knob = (k: Knob) => `
     <p class="knob-hint">${escape(k.hint)}</p>
   </div>`
 
+/** The changed values as one call that applies them to every element in an app. */
+function snippet() {
+  const changed = (Object.keys(CLAY) as Array<keyof ClayConfig>).filter((key) => CLAY[key] !== CLAY_DEFAULTS[key])
+  if (!changed.length) return `// Nothing changed yet: these are the defaults.\nimport { setClay } from "claymorph-ui"\n\nsetClay({})`
+  const lines = changed.map((key) => `  ${key}: ${+CLAY[key].toFixed(4)},`)
+  return `import { setClay } from "claymorph-ui"\n\nsetClay({\n${lines.join("\n")}\n})`
+}
+
 function playground() {
   load()
   return `
@@ -114,78 +146,109 @@ function playground() {
       <header class="doc-head">
         <p class="eyebrow">Playground</p>
         <h1>Tune the clay</h1>
-        <p class="lead">Every knob changes the shader live, for every component on the page. Copy the values and paste them into <code>CLAY</code>.</p>
+        <p class="lead">Every knob changes the material live, for every component on the page. Press, drag and open them while you tune. Then copy the config: one <code>setClay</code> call applies it to your whole app.</p>
       </header>
       <div class="playground-body">
         <div class="playground-stage stage">
-          <div class="demo-row">
-            <clay-button color="teal"><ui-button><button>Press me</button></ui-button></clay-button>
-            <clay-button><ui-button><button>Or me</button></ui-button></clay-button>
+          <div class="playground-material">
+            <span>Material</span>
+            <clay-segmented>
+              <ui-segmented-control aria-label="Material" default-value="clay" data-material>
+                <ui-segmented-control-indicator></ui-segmented-control-indicator>
+                <ui-segmented-control-item value="clay">Clay</ui-segmented-control-item>
+                <ui-segmented-control-item value="smooth">Smooth</ui-segmented-control-item>
+              </ui-segmented-control>
+            </clay-segmented>
           </div>
-          <div class="demo-row">
-            <clay-action-button color="lilac" pending-label="Saving…" success-label="Saved">
-              <ui-button><button>Save</button></ui-button>
-            </clay-action-button>
-            <clay-switch><ui-switch default-checked aria-label="Sample switch"><ui-switch-thumb></ui-switch-thumb></ui-switch></clay-switch>
-          </div>
-          <clay-segmented>
-            <ui-segmented-control aria-label="Sample range" default-value="b">
-              <ui-segmented-control-indicator></ui-segmented-control-indicator>
-              <ui-segmented-control-item value="a">Day</ui-segmented-control-item>
-              <ui-segmented-control-item value="b">Week</ui-segmented-control-item>
-              <ui-segmented-control-item value="c">Month</ui-segmented-control-item>
-            </ui-segmented-control>
-          </clay-segmented>
-          <div class="demo-row">
-            <clay-card color="mint" class="demo-card"><h3>Hold</h3><p class="demo-stat">34.6</p></clay-card>
-            <clay-card color="peach" class="demo-card"><h3>Stamp</h3><p><clay-badge color="butter">New</clay-badge></p></clay-card>
+          <div class="playground-sample demo-stack" data-sample>
+            <div class="demo-row">
+              <clay-button color="teal" size="xl" shape="rounded"><ui-button><button>Press me</button></ui-button></clay-button>
+              <clay-button><ui-button><button>Or me</button></ui-button></clay-button>
+              <clay-action-button color="lilac" pending-label="Saving…" success-label="Saved">
+                <ui-button><button>Save</button></ui-button>
+              </clay-action-button>
+            </div>
+            <div class="demo-row">
+              ${demoHtml("select-attached") ?? ""}
+              ${demoHtml("menu-attached") ?? ""}
+            </div>
+            <div class="demo-row">
+              <clay-switch><ui-switch default-checked aria-label="Sample switch"><ui-switch-thumb></ui-switch-thumb></ui-switch></clay-switch>
+              <clay-checkbox color="peach">
+                <ui-checkbox default-checked aria-label="Sample checkbox">
+                  <ui-checkbox-indicator aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></ui-checkbox-indicator>
+                </ui-checkbox>
+              </clay-checkbox>
+              <clay-segmented>
+                <ui-segmented-control aria-label="Sample range" default-value="b">
+                  <ui-segmented-control-indicator></ui-segmented-control-indicator>
+                  <ui-segmented-control-item value="a">Day</ui-segmented-control-item>
+                  <ui-segmented-control-item value="b">Week</ui-segmented-control-item>
+                  <ui-segmented-control-item value="c">Month</ui-segmented-control-item>
+                </ui-segmented-control>
+              </clay-segmented>
+            </div>
+            <div class="demo-row">
+              <clay-card color="mint" class="demo-card"><h3>Hold</h3><p class="demo-stat">34.6</p></clay-card>
+              <clay-card color="butter" class="demo-card"><h3>Stamp</h3><p><clay-badge color="rose">New</clay-badge></p></clay-card>
+            </div>
           </div>
         </div>
         <div class="knobs">
           ${GROUPS.map((group) => `<fieldset><legend>${group.title}</legend>${group.knobs.map(knob).join("")}</fieldset>`).join("")}
           <div class="knob-actions">
-            <clay-button color="teal" size="sm"><ui-button><button data-action="copy">Copy values</button></ui-button></clay-button>
+            <clay-button color="teal" size="sm"><ui-button><button data-action="copy">Copy config</button></ui-button></clay-button>
             <clay-button size="sm"><ui-button><button data-action="reset">Reset all</button></ui-button></clay-button>
           </div>
-          <pre class="values"><code data-json></code></pre>
+          <p class="knob-hint">Only what you changed. Run it once at startup, before or after the elements load. With the CDN build, import <code>setClay</code> from the same URL.</p>
+          <pre class="values"><code data-config>${escape(snippet())}</code></pre>
         </div>
       </div>
     </div>`
 }
 
 function mountPlayground(root: HTMLElement) {
-  const json = root.querySelector<HTMLElement>("[data-json]")!
-  const show = () => (json.textContent = JSON.stringify(CLAY, null, 2))
+  const config = root.querySelector<HTMLElement>("[data-config]")!
+  const show = () => (config.textContent = snippet())
   show()
-  const apply = () => {
-    getClayEngine()?.invalidateAll()
+  const apply = (values: Partial<ClayConfig>) => {
+    setClay(values)
     save()
     show()
   }
+  let bake = 0
   for (const slider of root.querySelectorAll<HTMLElement & { value: number }>("ui-slider[data-knob]")) {
     const key = slider.dataset.knob as keyof ClayConfig
     slider.addEventListener("valuechange", (event) => {
       const value = (event as CustomEvent<{ value: number }>).detail.value
-      CLAY[key] = value
-      apply()
+      // A new ridge spacing bakes the texture again: once the slider rests, not on every step.
+      if (key === "ridge") {
+        clearTimeout(bake)
+        bake = window.setTimeout(() => apply({ ridge: value }), 150)
+      } else apply({ [key]: value })
     })
   }
+  const sample = root.querySelector<HTMLElement>("[data-sample]")!
+  root.querySelector("[data-material]")!.addEventListener("valuechange", (event) => {
+    const smooth = (event as CustomEvent<{ value: string }>).detail.value === "smooth"
+    for (const element of sample.querySelectorAll("*")) {
+      if (element.tagName.startsWith("CLAY-")) element.toggleAttribute("smooth", smooth)
+    }
+  })
   const action = root.querySelector<ClayActionButton>("clay-action-button")
   if (action) action.action = () => new Promise((resolve) => setTimeout(resolve, 1400))
   root.querySelector('[data-action="copy"]')!.closest("ui-button")!.addEventListener("action", async () => {
     try {
-      await navigator.clipboard.writeText(JSON.stringify(CLAY, null, 2))
+      await navigator.clipboard.writeText(snippet())
     } catch {
-      // The JSON stays visible below to copy by hand.
+      // The config stays visible below to copy by hand.
     }
   })
   root.querySelector('[data-action="reset"]')!.closest("ui-button")!.addEventListener("action", () => {
-    Object.assign(CLAY, CLAY_DEFAULTS)
     for (const slider of root.querySelectorAll<HTMLElement & { value: number }>("ui-slider[data-knob]")) {
-      const key = slider.dataset.knob as keyof ClayConfig
-      slider.value = CLAY[key]
+      slider.value = CLAY_DEFAULTS[slider.dataset.knob as keyof ClayConfig]
     }
-    apply()
+    apply(CLAY_DEFAULTS)
   })
 }
 

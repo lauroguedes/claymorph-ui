@@ -36,6 +36,7 @@ Every component is named for **one verb**, so picking one takes a second:
 
 - **One WebGL2 context** draws every surface on the page, then copies each into its own small canvas. Browsers cap WebGL contexts, so the page never runs out.
 - **Shapes are signed distance fields**: rounded rectangles with a pillow-shaped height profile. Wells are the same shape pressed in. Shapes can melt into each other with a smooth union, like the Roll button's bead.
-- **Clay shading**: wrap lighting, a subsurface tint near the terminator, a broad matte sheen, fine fingerprint grain and a shadow tinted with the clay's own colour.
+- **Real clay**: each outline wobbles as if rolled by hand, raised parts stand on a short wall, and a texture baked once, laid across the page so attached parts share one surface, presses in thumb smears, fingerprints, pores and mottling. Pressing leaves a dent under the thumb.
+- **Clay shading**: matte light in linear colour, a subsurface tint turning the shade toward the clay's hue, darker cavities, a broad sheen and a shadow tinted with the clay's own colour.
 - **Springs, not keyframes**: an analytic damped spring drives hover swell, press squash and every knob, bead and ball. It runs only while something moves.
 - **It degrades to CSS**: before the first frame, without WebGL2, on context loss or in forced colours, the same clay is drawn with layered `box-shadow`.

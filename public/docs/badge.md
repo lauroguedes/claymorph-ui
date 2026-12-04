@@ -36,6 +36,22 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 <clay-badge color="mint">New</clay-badge>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-badge>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-badge smooth color="mint">New</clay-badge>
+  <clay-badge smooth color="butter">Beta</clay-badge>
+  <clay-badge smooth color="rose">3 alerts</clay-badge>
+  <clay-badge smooth color="sky">v0.1</clay-badge>
+  <clay-badge smooth color="ink">Pro</clay-badge>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -43,6 +59,7 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 
 ## Accessibility
 

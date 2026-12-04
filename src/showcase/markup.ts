@@ -334,6 +334,33 @@ const settings = () => `
       </clay-card>
 
       <clay-card class="panel form" radius="30">
+        <header class="panel-head"><h2>Look</h2></header>
+        <p class="muted">The whole app is one batch of clay: work the texture deeper, or smooth it all out.</p>
+        <div class="setting">Material
+          <clay-segmented>
+            <ui-segmented-control aria-label="Material" default-value="clay" data-material>
+              <ui-segmented-control-indicator></ui-segmented-control-indicator>
+              <ui-segmented-control-item value="clay">Clay</ui-segmented-control-item>
+              <ui-segmented-control-item value="smooth">Smooth</ui-segmented-control-item>
+            </ui-segmented-control>
+          </clay-segmented>
+        </div>
+        <clay-slider>
+          <ui-field>
+            <ui-slider default-value="1" min="0.2" max="2" step="0.05" aria-label="Texture" data-texture>
+              <div class="clay-slider-head">
+                <ui-field-label>Texture</ui-field-label>
+                <ui-slider-value></ui-slider-value>
+              </div>
+              <ui-slider-control>
+                <ui-slider-track><ui-slider-indicator></ui-slider-indicator><ui-slider-thumb></ui-slider-thumb></ui-slider-track>
+              </ui-slider-control>
+            </ui-slider>
+          </ui-field>
+        </clay-slider>
+      </clay-card>
+
+      <clay-card class="panel form" radius="30">
         <header class="panel-head"><h2>Danger zone</h2></header>
         <p class="muted">Your recommendations start from scratch once the history is gone.</p>
         <clay-slide-confirm color="rose" pending-label="Deleting…" success-label="History deleted" reset-after="2600" data-wipe>

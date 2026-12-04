@@ -1,4 +1,4 @@
-import { toast, type ClayActionButton, type ClaySlideConfirm } from "../clay"
+import { setClay, toast, type ClayActionButton, type ClaySlideConfirm } from "../clay"
 import { days, listening, time, tracks } from "./data"
 import { markup, sections, trackRow } from "./markup"
 
@@ -239,6 +239,22 @@ function renderShowcase(root: HTMLElement, { dark = false } = {}) {
   }
 
   const name = $<HTMLInputElement>("[data-name]")
+  // The look: one setClay call changes every element in the app at once.
+  const texture = $<Valued & { disabled: boolean }>("[data-texture]")
+  let smooth = false
+  let depth = 1
+  const look = () => setClay({ texture: smooth ? 0 : depth })
+  $("[data-material]").addEventListener("valuechange", (event) => {
+    smooth = (event as Detail<string>).detail.value === "smooth"
+    texture.toggleAttribute("disabled", smooth)
+    look()
+  })
+  texture.addEventListener("valuechange", (event) => {
+    depth = (event as Detail<number>).detail.value
+    look()
+  })
+  stops.push(() => setClay({ texture: 1 }))
+
   $<ClayActionButton>("[data-save]").action = async () => {
     await wait(700)
     if (!name.value.trim()) {

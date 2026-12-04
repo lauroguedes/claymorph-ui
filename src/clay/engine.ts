@@ -1,7 +1,6 @@
-import { CLAY } from "./config"
+import { CLAY, type ClayConfig } from "./config"
 import type { RGB } from "./color"
-
-const MAX_SHAPES = 16
+import { BAKE, MAX_SHAPES, TEXTURE, TEXTURED, TEXTURED_UNIFORMS, TILE } from "./texture"
 
 interface ClayShape {
   x: number
@@ -67,7 +66,15 @@ interface ClayView {
   frame(): ClayFrame
   drawn(): void
   lost(): void
+  /** Draws with the smooth material: no texture, wobble or wall. */
+  readonly smooth?: boolean
+  /** Where the view's host sits on the page, CSS px: the clay's texture is laid in page space. */
+  origin?(): { x: number; y: number }
+  /** A thumb pressing in, in the view's own px: where, how hard from 0 to 1 and how wide. */
+  dent?(): { x: number; y: number; depth: number; radius: number } | null
 }
+
+type Material = "clay" | "smooth"
 
 const VERTEX = `#version 300 es
 void main() {
@@ -279,12 +286,44 @@ const UNIFORMS = [
   "uLight", "uPointer", "uGlow", "uMat", "uGloss", "uShade", "uSteep",
 ] as const
 
-type Locations = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>
+type Locations = Record<(typeof UNIFORMS)[number] | (typeof TEXTURED_UNIFORMS)[number], WebGLUniformLocation | null>
+
+interface Program {
+  program: WebGLProgram
+  loc: Locations
+}
 
 /** 1 melts in but isn't drawn and erases what's under it; 0.5 is drawn but casts no shadow. */
 const ghostOf = (s: ClayShape) => (s.ghost ? 1 : s.shadow === false ? 0.5 : 0)
 
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value))
+
+function link(gl: WebGL2RenderingContext, fragment: string) {
+  const make = (type: number, source: string) => {
+    const shader = gl.createShader(type)!
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.warn("clay:", gl.getShaderInfoLog(shader))
+      return null
+    }
+    return shader
+  }
+  const vs = make(gl.VERTEX_SHADER, VERTEX)
+  const fs = make(gl.FRAGMENT_SHADER, fragment)
+  if (!vs || !fs) return null
+  const program = gl.createProgram()!
+  gl.attachShader(program, vs)
+  gl.attachShader(program, fs)
+  gl.linkProgram(program)
+  gl.deleteShader(vs)
+  gl.deleteShader(fs)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.warn("clay:", gl.getProgramInfoLog(program))
+    return null
+  }
+  return program
+}
 
 const reducedMotion =
   typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null
@@ -292,8 +331,10 @@ const reducedMotion =
 class ClayEngine {
   private gl: WebGL2RenderingContext
   private canvas: HTMLCanvasElement
-  private program: WebGLProgram | null = null
-  private loc = {} as Locations
+  private programs: Partial<Record<Material, Program | null>> = {}
+  /** The clay's detail map, baked on the first clay draw, and the ridge spacing it was baked with. */
+  private texture: WebGLTexture | null = null
+  private baked = { ridge: NaN, decode: 0 }
   private views = new Set<ClayView>()
   private scheduled = false
   private last = 0
@@ -322,7 +363,9 @@ class ClayEngine {
     this.limit = Math.min(4096, dims?.[0] ?? 4096, dims?.[1] ?? 4096, (gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) as number) || 4096)
     canvas.addEventListener("webglcontextlost", (event) => {
       event.preventDefault()
-      this.program = null
+      this.programs = {}
+      this.texture = null
+      this.baked.ridge = NaN
       for (const view of this.views) view.lost()
     })
     canvas.addEventListener("webglcontextrestored", () => {
@@ -331,31 +374,63 @@ class ClayEngine {
     })
   }
 
+  /** Compiles the clay material, or the smooth one where the clay's can't compile. */
   compile() {
+    return !!(this.use("clay") ?? this.use("smooth"))
+  }
+
+  /** A material's program, compiled the first time it's asked for; null where it doesn't compile. */
+  private use(material: Material): Program | null {
+    const known = this.programs[material]
+    if (known !== undefined) return known
     const gl = this.gl
-    const make = (type: number, source: string) => {
-      const shader = gl.createShader(type)!
-      gl.shaderSource(shader, source)
-      gl.compileShader(shader)
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        console.warn("clay:", gl.getShaderInfoLog(shader))
-        return null
-      }
-      return shader
+    const program = link(gl, material === "clay" ? TEXTURED : FRAGMENT)
+    let made: Program | null = null
+    if (program) {
+      const loc = {} as Locations
+      for (const name of [...UNIFORMS, ...TEXTURED_UNIFORMS]) loc[name] = gl.getUniformLocation(program, name)
+      made = { program, loc }
     }
-    const vs = make(gl.VERTEX_SHADER, VERTEX)
-    const fs = make(gl.FRAGMENT_SHADER, FRAGMENT)
-    if (!vs || !fs) return false
-    const program = gl.createProgram()!
-    gl.attachShader(program, vs)
-    gl.attachShader(program, fs)
-    gl.linkProgram(program)
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.warn("clay:", gl.getProgramInfoLog(program))
-      return false
-    }
-    this.program = program
-    for (const name of UNIFORMS) this.loc[name] = gl.getUniformLocation(program, name)
+    this.programs[material] = made
+    return made
+  }
+
+  /**
+   * Draws the clay's detail map into a mipmapped texture that tiles. Runs on the first clay draw, and
+   * again when `CLAY.ridge` changes. False when it can't, and the clay is then drawn smooth.
+   */
+  private bake() {
+    if (this.texture && this.baked.ridge === CLAY.ridge) return true
+    const gl = this.gl
+    const program = link(gl, BAKE)
+    if (!program) return false
+    const float = !!gl.getExtension("EXT_color_buffer_float")
+    this.baked = { ridge: CLAY.ridge, decode: float ? 0 : 1 }
+    if (this.texture) gl.deleteTexture(this.texture)
+    const texture = gl.createTexture()!
+    gl.activeTexture(gl.TEXTURE0)
+    gl.bindTexture(gl.TEXTURE_2D, texture)
+    gl.texStorage2D(gl.TEXTURE_2D, Math.log2(TEXTURE) + 1, float ? gl.RGBA16F : gl.RGBA8, TEXTURE, TEXTURE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
+    const fb = gl.createFramebuffer()
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb)
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
+    gl.disable(gl.SCISSOR_TEST)
+    gl.viewport(0, 0, TEXTURE, TEXTURE)
+    gl.useProgram(program)
+    gl.uniform1f(gl.getUniformLocation(program, "uRes"), TEXTURE)
+    gl.uniform1f(gl.getUniformLocation(program, "uTile"), TILE)
+    gl.uniform1f(gl.getUniformLocation(program, "uRidge"), Math.max(CLAY.ridge, 0.3))
+    gl.uniform1f(gl.getUniformLocation(program, "uEncode"), this.baked.decode)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null)
+    gl.deleteFramebuffer(fb)
+    gl.deleteProgram(program)
+    gl.generateMipmap(gl.TEXTURE_2D)
+    this.texture = texture
     return true
   }
 
@@ -394,7 +469,15 @@ class ClayEngine {
   }
 
   private draw(view: ClayView) {
-    if (!this.program || view.width <= 0 || view.height <= 0) return
+    if (view.width <= 0 || view.height <= 0) return
+    let material: Material = CLAY.texture > 0 && !view.smooth ? "clay" : "smooth"
+    let program = this.use(material)
+    if (material === "clay" && (!program || !this.bake())) program = null
+    if (!program) {
+      material = "smooth"
+      program = this.use(material)
+    }
+    if (!program) return
     const frame = view.frame()
     const { padding } = view
     const cssW = view.width + padding.left + padding.right
@@ -405,7 +488,12 @@ class ClayEngine {
     const devW = Math.max(1, Math.round(cssW * dpr))
     const devH = Math.max(1, Math.round(cssH * dpr))
     const shapes = frame.shapes.slice(0, MAX_SHAPES)
+    const clay = material === "clay"
+    const origin = clay ? view.origin?.() ?? { x: 0, y: 0 } : null
+    const dent = clay ? view.dent?.() ?? null : null
     const key = [
+      material, origin ? `${origin.x.toFixed(1)},${origin.y.toFixed(1)}` : "-",
+      dent ? `${dent.x.toFixed(1)},${dent.y.toFixed(1)},${dent.depth.toFixed(3)}` : "-",
       devW, devH, padding.left, padding.top, frame.glow.toFixed(3), frame.light.map((v) => v.toFixed(3)).join(),
       frame.pointer ? `${frame.pointer.x.toFixed(1)},${frame.pointer.y.toFixed(1)},${frame.pointer.strength.toFixed(2)}` : "-",
       ...shapes.map((s) =>
@@ -445,8 +533,8 @@ class ClayEngine {
       this.flat[i] = clampUnit(s.flatten ?? 0)
     })
 
-    const loc = this.loc
-    gl.useProgram(this.program)
+    const { loc } = program
+    gl.useProgram(program.program)
     gl.viewport(0, 0, devW, devH)
     gl.enable(gl.SCISSOR_TEST)
     gl.scissor(0, 0, devW, devH)
@@ -480,6 +568,21 @@ class ClayEngine {
     gl.uniform4f(loc.uGloss, CLAY.sheen, CLAY.sheenPower, CLAY.rim, CLAY.grain)
     gl.uniform4f(loc.uShade, CLAY.shadow, CLAY.shadowBlur, CLAY.shadowOffset, CLAY.contact)
     gl.uniform1f(loc.uSteep, CLAY.steep)
+    if (clay) {
+      const tile = TILE * Math.max(CLAY.detailSize, 0.1)
+      const texture = Math.max(CLAY.texture, 0)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, this.texture)
+      gl.uniform1i(loc.uTex, 0)
+      gl.uniform2f(loc.uOrigin, origin!.x, origin!.y)
+      gl.uniform4f(loc.uDetail, CLAY.smears * texture, CLAY.prints * texture, CLAY.pores * texture, CLAY.mottle * texture)
+      gl.uniform3f(loc.uForm, CLAY.wobble, CLAY.lumps, CLAY.wall)
+      gl.uniform1f(loc.uCavity, CLAY.cavity)
+      gl.uniform4f(loc.uDent, dent?.x ?? 0, dent?.y ?? 0, (dent?.depth ?? 0) * CLAY.dent, dent?.radius ?? 1)
+      gl.uniform1f(loc.uTile, tile)
+      gl.uniform1f(loc.uLod, Math.max(0, Math.log2(TEXTURE / tile / dpr)))
+      gl.uniform1f(loc.uDecode, this.baked.decode)
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3)
 
     view.ctx.clearRect(0, 0, devW, devH)
@@ -509,4 +612,16 @@ function getClayEngine() {
   return engine
 }
 
-export { getClayEngine, type ClayFrame, type ClayShape, type ClayView, type Padding }
+/**
+ * Changes the clay's material and light on every element at once, and draws them again: pass only the
+ * values to change, like the ones the Playground exports. Returns the values now in use.
+ */
+function setClay(values: Partial<ClayConfig>) {
+  for (const [key, value] of Object.entries(values)) {
+    if (key in CLAY && typeof value === "number" && Number.isFinite(value)) CLAY[key as keyof ClayConfig] = value
+  }
+  getClayEngine()?.invalidateAll()
+  return { ...CLAY }
+}
+
+export { getClayEngine, setClay, type ClayFrame, type ClayShape, type ClayView, type Padding }

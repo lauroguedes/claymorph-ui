@@ -10,7 +10,8 @@ type Block =
   | { type: "h"; text: string }
   | { type: "list"; items: string[] }
   | { type: "note"; text: string }
-  | { type: "demo"; id: string; title: string }
+  /** `smooth` shows the demo with `smooth` on each of its clay elements. */
+  | { type: "demo"; id: string; title: string; smooth?: boolean }
   | { type: "code"; title: string; code: string }
   | { type: "install" }
   | { type: "when"; use: string[]; avoid: string[] }
@@ -30,6 +31,8 @@ interface DocPage {
   verb?: string
   signature?: string
   hero?: string
+  /** The demo the Smooth section shows; the hero by default. */
+  smooth?: string
   blocks: Block[]
 }
 
@@ -59,6 +62,12 @@ const COMMON_API: Row[] = [
     name: "color",
     type: "neutral | teal | lilac | sky | peach | mint | butter | rose | slate | ink | <color>",
     description: "The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element.",
+  },
+  {
+    name: "smooth",
+    type: "boolean",
+    default: "false",
+    description: "Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property.",
   },
 ]
 
@@ -98,7 +107,8 @@ const PAGES: DocPage[] = [
         items: [
           "**One WebGL2 context** draws every surface on the page, then copies each into its own small canvas. Browsers cap WebGL contexts, so the page never runs out.",
           "**Shapes are signed distance fields**: rounded rectangles with a pillow-shaped height profile. Wells are the same shape pressed in. Shapes can melt into each other with a smooth union, like the Roll button's bead.",
-          "**Clay shading**: wrap lighting, a subsurface tint near the terminator, a broad matte sheen, fine fingerprint grain and a shadow tinted with the clay's own colour.",
+          "**Real clay**: each outline wobbles as if rolled by hand, raised parts stand on a short wall, and a texture baked once, laid across the page so attached parts share one surface, presses in thumb smears, fingerprints, pores and mottling. Pressing leaves a dent under the thumb.",
+          "**Clay shading**: matte light in linear colour, a subsurface tint turning the shade toward the clay's hue, darker cavities, a broad sheen and a shadow tinted with the clay's own colour.",
           "**Springs, not keyframes**: an analytic damped spring drives hover swell, press squash and every knob, bead and ball. It runs only while something moves.",
           "**It degrades to CSS**: before the first frame, without WebGL2, on context loss or in forced colours, the same clay is drawn with layered `box-shadow`.",
         ],
@@ -200,15 +210,26 @@ import "claymorph-ui"`,
       { type: "h", text: "The material" },
       {
         type: "p",
-        text: "`CLAY` holds the shader's material and light: pillow, steepness, wrap, subsurface, sheen, grain, shadows and the light direction. Change it at startup, or tune it live in the [Playground](/playground) and paste the values it copies.",
+        text: "`CLAY` holds the material and light every element is drawn with: the clay's texture (smears, fingerprints, pores, mottling and their size), its form (wobble, lumps, wall and the dent a press leaves), the pillow and steepness of the edges, wrap, subsurface, sheen, shadows and the light direction. Tune it live in the [Playground](/playground), copy the config it writes, and run it once at startup: `setClay` changes every element in the app at once, with only the values you pass.",
       },
       {
         type: "code",
         title: "main.ts",
-        code: `import { CLAY, getClayEngine } from "claymorph-ui"
+        code: `import { setClay } from "claymorph-ui"
 
-Object.assign(CLAY, { pillow: 0.7, grain: 0.08 })
-getClayEngine()?.invalidateAll()`,
+setClay({ smears: 2, prints: 1, wall: 6 })`,
+      },
+      { type: "h", text: "Smooth clay" },
+      {
+        type: "p",
+        text: "Since 0.6 the clay looks like real modelling clay. For the smooth clay of before, give one element `smooth`, which its popups follow, or turn the texture off everywhere with `setClay({ texture: 0 })`. Between `0` and `1`, `texture` fades the texture in; past `1` it presses deeper.",
+      },
+      {
+        type: "code",
+        title: "index.html",
+        code: `<clay-button smooth>
+  <ui-button><button>Smooth</button></ui-button>
+</clay-button>`,
       },
     ],
   },
@@ -1401,6 +1422,8 @@ deploy.action = () => fetch("/api/deploy", { method: "POST" })`,
     description:
       "Toasts that drop in as clay slabs and squash as they land, tinted by their type. Wraps `ui-toast-region`; call `toast()` from anywhere.",
     hero: "toast-basic",
+    // Its own toaster: the hero's region already shows the global toasts.
+    smooth: "toast-attached",
     blocks: [
       {
         type: "when",
@@ -1745,6 +1768,20 @@ toast("Added to queue", { action: { label: "Undo", onAction: undo } })`,
 
 const RELEASES: Release[] = [
   {
+    version: "0.6.0",
+    date: "2026-12-04",
+    title: "Real clay",
+    changes: [
+      { kind: "new", page: "theming", text: "Every element is now drawn as real modelling clay: outlines that wobble as if rolled by hand, a short wall under raised parts, thumb smears, fingerprints, pores and mottling baked once into a texture laid across the page, matte light with darker cavities, and a dent under the thumb on press. Attached popups share one surface with their trigger." },
+      { kind: "new", page: "theming", text: "`smooth` on any element draws it with the smooth material of before, and its popups with it; `setClay({ texture: 0 })` does it everywhere." },
+      { kind: "new", page: "theming", text: "`setClay()` changes the material of every element in the app at once, with only the values you pass. New `CLAY` keys tune the clay: `texture`, `smears`, `prints`, `pores`, `mottle`, `detailSize`, `ridge`, `wobble`, `lumps`, `wall`, `dent` and `cavity`." },
+      { kind: "improved", page: "playground", text: "The Playground tunes the clay's texture and form too, switches its sample between clay and smooth, attached popups included, and writes only the values you changed as one `setClay` call to paste into your app." },
+      { kind: "fixed", page: "button", text: "Large `shape=\"rounded\"` buttons no longer fold into diagonal creases at the corners when the edge is wider than the corner." },
+      { kind: "improved", text: "Every component page shows its example smooth too, with the markup to copy." },
+      { kind: "improved", text: "Clay Tunes has a Look card in Settings that switches the whole app between clay and smooth and sets how deep the texture goes." },
+    ],
+  },
+  {
     version: "0.5.0",
     date: "2026-11-26",
     title: "Sifted, flown and summoned",
@@ -1870,10 +1907,30 @@ const ORDER = [
   "card", "badge", "avatar", "progress", "meter",
 ]
 
+/** A demo's markup with `smooth` on each clay element. */
+const smoothen = (html: string) => html.replace(/<(clay-[a-z-]+)(?=[\s>])/g, "<$1 smooth")
+
+// Every component page shows its demo smooth too, just before its API reference.
+for (const page of PAGES) {
+  const id = page.smooth ?? page.hero
+  const at = page.blocks.findIndex((b) => b.type === "h" && b.text === "API reference")
+  if (page.group !== "components" || !id || at < 0) continue
+  page.blocks.splice(
+    at,
+    0,
+    { type: "h", text: "Smooth" },
+    {
+      type: "p",
+      text: `Since 0.6 the clay looks like real modelling clay. Add \`smooth\` to \`<${page.tag}>\` to draw it as before: no texture, wobble or wall${["select", "combobox", "menu", "popover", "dialog", "tooltip", "toast"].includes(page.slug) ? ", and its popups follow it" : ""}. \`setClay({ texture: 0 })\` does it for every element.`,
+    },
+    { type: "demo", id, title: "Smooth", smooth: true }
+  )
+}
+
 const componentPages = () =>
   PAGES.filter((page) => page.group === "components").sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug))
 
 /** Every page in reading order: the guides, then the components by section. */
 const orderedPages = () => [...PAGES.filter((page) => page.group === "start"), ...componentPages()]
 
-export { componentPages, orderedPages, PAGES, RELEASES, SECTIONS, SITE, type Block, type DocPage, type Release, type Row }
+export { componentPages, orderedPages, PAGES, RELEASES, SECTIONS, SITE, smoothen, type Block, type DocPage, type Release, type Row }

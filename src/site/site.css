@@ -1355,3 +1355,16 @@ clay-logo {
   gap: 14px;
   height: 180px;
 }
+
+.playground-material {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.playground-sample {
+  gap: 28px;
+}

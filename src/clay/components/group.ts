@@ -10,7 +10,7 @@ const isOn = (button: Element) => button.getAttribute("aria-pressed") === "true"
 
 /** Latch: a toggle whose body sinks into a coloured well while it's on, and pops back out. */
 class ClayToggle extends ClayElement {
-  static observedAttributes = ["color", "size", "shape"]
+  static observedAttributes = ["smooth", "color", "size", "shape"]
   protected readonly requires = "ui-toggle button"
   private latch = new Spring(0)
   private placed = false
@@ -94,7 +94,7 @@ interface Item {
 
 /** Fuse: related buttons fused into one clay body. Each part gives on its own. */
 class ClayButtonGroup extends ClayElement {
-  static observedAttributes = ["color", "size"]
+  static observedAttributes = ["smooth", "color", "size"]
   protected readonly requires = "button"
   private items: Item[] = []
   private cleanup: Array<() => void> = []

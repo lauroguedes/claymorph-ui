@@ -49,6 +49,24 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 
 Read and set `value` on `<ui-segmented-control>` and listen for `valuechange`. The bead follows every change, including ones made from code or by an agent.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-segmented>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-segmented smooth>
+  <ui-segmented-control aria-label="Range" default-value="week">
+    <ui-segmented-control-indicator></ui-segmented-control-indicator>
+    <ui-segmented-control-item value="day">Day</ui-segmented-control-item>
+    <ui-segmented-control-item value="week">Week</ui-segmented-control-item>
+    <ui-segmented-control-item value="month">Month</ui-segmented-control-item>
+    <ui-segmented-control-item value="year">Year</ui-segmented-control-item>
+  </ui-segmented-control>
+</clay-segmented>
+```
+
 ## API reference
 
 ### Attributes

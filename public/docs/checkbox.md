@@ -61,6 +61,37 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </label>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-checkbox>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-stack">
+  <label class="demo-label demo-check">
+    <clay-checkbox smooth>
+      <ui-checkbox name="updates" default-checked>
+        <ui-checkbox-indicator aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+        </ui-checkbox-indicator>
+      </ui-checkbox>
+    </clay-checkbox>
+    Product updates
+  </label>
+  <label class="demo-label demo-check">
+    <clay-checkbox smooth color="peach">
+      <ui-checkbox name="digest">
+        <ui-checkbox-indicator aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg>
+        </ui-checkbox-indicator>
+      </ui-checkbox>
+    </clay-checkbox>
+    Weekly digest
+  </label>
+</div>
+```
+
 ## API reference
 
 ### Attributes

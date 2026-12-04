@@ -69,6 +69,25 @@ class ClaySurface implements ClayView {
     this.canvas.dataset.clayCanvas = ""
   }
 
+  /** Drawn with the smooth material while its clay element has `smooth`. */
+  get smooth() {
+    return (this.options.owner ?? this.host).hasAttribute("smooth")
+  }
+
+  origin() {
+    const box = this.host.getBoundingClientRect()
+    return { x: box.left + scrollX, y: box.top + scrollY }
+  }
+
+  /** Where a press dents the clay: under the pointer, or in the middle for a key. */
+  dent() {
+    const depth = Math.max(this.press.x, 0)
+    if (depth < 0.002) return null
+    const { offsetWidth: w, offsetHeight: h } = this.host
+    const at = this.pointer ?? { x: w / 2, y: h / 2 }
+    return { x: at.x, y: at.y, depth, radius: Math.min(Math.max(Math.min(w, h) * 0.42, 8), 26) }
+  }
+
   static attach(host: HTMLElement, options: SurfaceOptions) {
     const engine = getClayEngine()
     if (!engine) return null
