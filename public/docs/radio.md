@@ -48,6 +48,25 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </ui-field>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-radio>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<ui-field>
+  <ui-field-label>Audio quality</ui-field-label>
+  <clay-radio smooth>
+    <ui-radio-group default-value="high">
+      <label><ui-radio value="normal"><ui-radio-indicator></ui-radio-indicator></ui-radio>Normal</label>
+      <label><ui-radio value="high"><ui-radio-indicator></ui-radio-indicator></ui-radio>High</label>
+      <label><ui-radio value="lossless"><ui-radio-indicator></ui-radio-indicator></ui-radio>Lossless</label>
+    </ui-radio-group>
+  </clay-radio>
+</ui-field>
+```
+
 ## API reference
 
 ### Attributes

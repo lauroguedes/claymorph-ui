@@ -40,6 +40,21 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </clay-avatar>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-avatar>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-avatar smooth size="sm"><ui-avatar><ui-avatar-fallback>AL</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth color="peach" status="online"><ui-avatar role="img" aria-label="Mia, online"><ui-avatar-fallback aria-hidden="true">MI</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth size="lg" color="lilac" status="away"><ui-avatar role="img" aria-label="Noah, away"><ui-avatar-fallback aria-hidden="true">NO</ui-avatar-fallback></ui-avatar></clay-avatar>
+  <clay-avatar smooth size="xl" color="mint"><ui-avatar><ui-avatar-fallback>JV</ui-avatar-fallback></ui-avatar></clay-avatar>
+</div>
+```
+
 ## API reference
 
 ### Attributes

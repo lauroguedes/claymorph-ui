@@ -144,6 +144,55 @@ export default function setup(root: HTMLElement) {
 
 > One region per page shows `toast()`. This demo gives its region a queue of its own with `createToaster()`, so it doesn't share toasts with the one above.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-toast-region>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-button smooth color="teal">
+    <ui-button><button data-toast="saved">Save playlist</button></ui-button>
+  </clay-button>
+  <clay-button smooth>
+    <ui-button><button data-toast="queue">Add to queue</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="rose">
+    <ui-button><button data-toast="error">Fail to sync</button></ui-button>
+  </clay-button>
+</div>
+
+<clay-toast-region smooth attached>
+  <ui-toast-region>
+    <template>
+      <ui-toast>
+        <ui-toast-title></ui-toast-title>
+        <ui-toast-description></ui-toast-description>
+        <ui-toast-action><button></button></ui-toast-action>
+      </ui-toast>
+    </template>
+  </ui-toast-region>
+</clay-toast-region>
+```
+
+```ts
+import { createToaster } from "claymorph-ui/toast"
+
+export default function setup(root: HTMLElement) {
+  const toast = createToaster()
+  root.querySelector<HTMLElement & { toaster: unknown }>("ui-toast-region")!.toaster = toast
+  const messages: Record<string, () => void> = {
+    saved: () => toast.success("Playlist saved", { description: "Chill Vibes · 80 songs" }),
+    queue: () => toast("Added to queue", { description: "Golden Hour plays next" }),
+    error: () => toast.error("Couldn't sync", { description: "Check your connection and try again." }),
+  }
+  root.querySelectorAll<HTMLButtonElement>("[data-toast]").forEach((button) =>
+    button.addEventListener("click", () => messages[button.dataset.toast!]!())
+  )
+}
+```
+
 ## API reference
 
 ### Element attributes

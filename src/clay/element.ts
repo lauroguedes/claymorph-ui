@@ -30,10 +30,22 @@ function watchTheme() {
  * the element only adds the material and the motion, and works without WebGL2.
  */
 abstract class ClayElement extends HTMLElement {
-  static observedAttributes = ["color"]
+  static observedAttributes = ["smooth", "color"]
   protected surfaces: ClaySurface[] = []
   /** Shapes another element melts into this one's clay, like a tooltip growing out of it. */
   readonly joints = new Set<() => ClayShape[]>()
+
+  /**
+   * Draws this element with the smooth material, as before 0.6: no texture, wobble or wall. Reflects
+   * the `smooth` attribute. Its popups follow it; elements inside it keep their own.
+   */
+  get smooth() {
+    return this.hasAttribute("smooth")
+  }
+
+  set smooth(value: boolean) {
+    this.toggleAttribute("smooth", !!value)
+  }
 
   /** Holds the clay still while something is melted onto it. */
   calm(on: boolean) {

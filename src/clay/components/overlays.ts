@@ -15,7 +15,7 @@ import type { ClaySurface, SurfaceOptions } from "../surface"
  * a dialog away from its button, flies out of it as a bead and swells into place.
  */
 abstract class ClayPopupElement extends ClayElement {
-  static observedAttributes = ["color", "size", "icon", "attached", "fuse"]
+  static observedAttributes = ["smooth", "color", "size", "icon", "attached", "fuse"]
   protected abstract readonly trigger: string
   protected abstract readonly content: string
   protected popupRadius = 22
@@ -245,7 +245,7 @@ const toastColor = (toast: HTMLElement) => TOAST_COLOR[toast.getAttribute("data-
  * onto it, and leaving runs the same path back.
  */
 class ClayToastRegion extends ClayElement {
-  static observedAttributes = ["attached"]
+  static observedAttributes = ["smooth", "attached"]
   protected readonly requires = "ui-toast-region"
   private loose = new Map<HTMLElement, Landing>()
   private links = new Map<HTMLElement, Link>()

@@ -60,6 +60,31 @@ Then import `claymorph-ui/clay.css` once and each element you use, like `claymor
 </clay-slider>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-slider>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-slider smooth>
+  <ui-field>
+    <ui-slider default-value="60" aria-label="Volume">
+      <div class="clay-slider-head">
+        <ui-field-label>Volume</ui-field-label>
+        <ui-slider-value></ui-slider-value>
+      </div>
+      <ui-slider-control>
+        <ui-slider-track>
+          <ui-slider-indicator></ui-slider-indicator>
+          <ui-slider-thumb></ui-slider-thumb>
+        </ui-slider-track>
+      </ui-slider-control>
+    </ui-slider>
+  </ui-field>
+</clay-slider>
+```
+
 ## API reference
 
 ### Attributes

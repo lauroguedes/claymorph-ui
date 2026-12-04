@@ -2,7 +2,7 @@ import { settle } from "@ui-sdk/core/testing"
 import { createAgent } from "@ui-sdk/web/agent"
 import { beforeEach, expect, test } from "vitest"
 import "./index"
-import type { ClayActionButton } from "./index"
+import { CLAY, CLAY_DEFAULTS, setClay, type ClayActionButton, type ClayButton } from "./index"
 
 const agent = createAgent()
 
@@ -115,4 +115,29 @@ test("without WebGL2 the CSS clay stays: no canvas, no ready flag", async () => 
   expect(document.querySelector("canvas")).toBeNull()
   expect(document.querySelector("[data-clay-ready]")).toBeNull()
   expect(document.querySelector<HTMLElement>("clay-button")!.style.getPropertyValue("--clay-color")).toBe("var(--clay-teal)")
+})
+
+test("smooth reflects its attribute on every clay element", async () => {
+  await settle()
+  const button = document.querySelector<ClayButton>("clay-button")!
+  expect(button.smooth).toBe(false)
+  button.smooth = true
+  expect(button.hasAttribute("smooth")).toBe(true)
+  button.removeAttribute("smooth")
+  expect(button.smooth).toBe(false)
+  for (const tag of ["clay-segmented", "clay-switch", "clay-select"]) {
+    const element = document.querySelector(tag)!
+    expect((element.constructor as unknown as { observedAttributes: string[] }).observedAttributes).toContain("smooth")
+  }
+})
+
+test("setClay changes only the values it's given and ignores the rest", () => {
+  const values = setClay({ wall: 6, smears: 2, nope: 3 } as Partial<typeof CLAY>)
+  expect(CLAY.wall).toBe(6)
+  expect(CLAY.smears).toBe(2)
+  expect(CLAY.prints).toBe(CLAY_DEFAULTS.prints)
+  expect("nope" in CLAY).toBe(false)
+  expect(values.wall).toBe(6)
+  setClay(CLAY_DEFAULTS)
+  expect(CLAY).toEqual(CLAY_DEFAULTS)
 })

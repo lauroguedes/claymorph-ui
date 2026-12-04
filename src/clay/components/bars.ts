@@ -12,7 +12,7 @@ const number = (value: string | null, fallback: number) => {
 
 /** A groove that fills with a worm of clay, for progress and meters. */
 abstract class ClayBar extends ClayElement {
-  static observedAttributes = ["color", "orientation"]
+  static observedAttributes = ["smooth", "color", "orientation"]
   protected abstract readonly kind: "progress" | "meter"
   private fill = new Spring(0)
   private placed = false

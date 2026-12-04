@@ -72,6 +72,29 @@ Listen for `action` on `<ui-button>`, as with any ui-sdk button. `event.detail.w
 
 `size` is `sm`, `md`, `lg` or `xl`. `shape="rounded"` trades the pill for soft corners.
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-button>` to draw it as before: no texture, wobble or wall. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<div class="demo-row">
+  <clay-button smooth color="teal">
+    <ui-button><button>Get started</button></ui-button>
+  </clay-button>
+  <clay-button smooth>
+    <ui-button><button>Learn more</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="lilac">
+    <ui-button><button>Invite</button></ui-button>
+  </clay-button>
+  <clay-button smooth color="peach">
+    <ui-button><button>Share</button></ui-button>
+  </clay-button>
+</div>
+```
+
 ## API reference
 
 ### Attributes
@@ -79,6 +102,7 @@ Listen for `action` on `<ui-button>`, as with any ui-sdk button. `event.detail.w
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `color` | `neutral \| teal \| lilac \| sky \| peach \| mint \| butter \| rose \| slate \| ink \| <color>` | — | The clay's colour: a preset, or any CSS colour. It sets `--clay-color` on the element. |
+| `smooth` | `boolean` | `false` | Draws the element with the smooth material of 0.5 and before: no texture, wobble or wall. Its popups follow it. Also a property. |
 | `size` | `sm \| md \| lg \| xl` | `md` | Height: 36, 44, 52 or 64 px. |
 | `shape` | `pill \| rounded` | `pill` | Pill ends or soft corners. |
 | `icon` | `boolean` | — | Makes it square, for an icon-only button. Give the button an `aria-label`. |

@@ -174,6 +174,37 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-combobox>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-combobox smooth>
+  <ui-combobox>
+    <ui-combobox-label>Genre</ui-combobox-label>
+    <div>
+      <ui-combobox-input><input placeholder="Search genres" /></ui-combobox-input>
+      <ui-combobox-trigger><button aria-label="Show genres"></button></ui-combobox-trigger>
+    </div>
+    <ui-combobox-content hidden>
+      <ui-combobox-empty>No genres found.</ui-combobox-empty>
+      <ui-combobox-list>
+        <ui-combobox-item value="ambient">Ambient</ui-combobox-item>
+        <ui-combobox-item value="bossa-nova">Bossa nova</ui-combobox-item>
+        <ui-combobox-item value="disco">Disco</ui-combobox-item>
+        <ui-combobox-item value="drum-bass">Drum and bass</ui-combobox-item>
+        <ui-combobox-item value="folk">Folk</ui-combobox-item>
+        <ui-combobox-item value="funk">Funk</ui-combobox-item>
+        <ui-combobox-item value="hip-hop">Hip-hop</ui-combobox-item>
+        <ui-combobox-item value="house">House</ui-combobox-item>
+      </ui-combobox-list>
+    </ui-combobox-content>
+  </ui-combobox>
+</clay-combobox>
+```
+
 ## API reference
 
 ### Attributes

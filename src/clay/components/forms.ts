@@ -63,7 +63,7 @@ const layout = (el: HTMLElement | null) =>
  * you type. With `attached`, the label and hint are beads melted onto the rim.
  */
 class ClayInput extends ClayElement {
-  static observedAttributes = ["color", "size", "attached"]
+  static observedAttributes = ["smooth", "color", "size", "attached"]
   protected readonly requires = "input, textarea"
   private focused = new Spring(0)
   private pulse = new Spring(0)

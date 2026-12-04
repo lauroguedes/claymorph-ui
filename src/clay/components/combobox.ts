@@ -13,7 +13,7 @@ let fields = 0
  * shrinking on a spring as matches come and go, and the field's well gives as it tucks back in.
  */
 class ClayCombobox extends ClayElement {
-  static observedAttributes = ["color", "attached", "fuse"]
+  static observedAttributes = ["smooth", "color", "attached", "fuse"]
   protected readonly requires = "ui-combobox-input input"
   private field: Field | null = null
   private attachment: Attachment | null = null

@@ -21,7 +21,7 @@ const GAP = 6
  * action runs, and turns into a check when it lands.
  */
 class ClayActionButton extends ClayElement {
-  static observedAttributes = ["color", "size"]
+  static observedAttributes = ["smooth", "color", "size"]
   protected readonly requires = "button"
   /** Runs when the button is pressed. Its promise decides success or error. */
   action: (() => unknown) | null = null

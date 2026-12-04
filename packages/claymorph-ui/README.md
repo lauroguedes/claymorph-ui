@@ -115,14 +115,15 @@ Every element is named for the one thing it does.
 
 ## Theming
 
-Colour any element with the `color` attribute, a preset (`teal`, `lilac`, `sky`, `peach`, `mint`, `butter`, `rose`, `slate`, `ink`) or any CSS colour, or with the `--clay-*` custom properties. Light and dark follow `prefers-color-scheme`, or `data-theme` on `<html>`. The material itself, light, sheen, grain and shadows, lives in one `CLAY` object; tune it live in the [playground](https://claymorph-ui.lauroguedes.dev/playground).
+Colour any element with the `color` attribute, a preset (`teal`, `lilac`, `sky`, `peach`, `mint`, `butter`, `rose`, `slate`, `ink`) or any CSS colour, or with the `--clay-*` custom properties. Light and dark follow `prefers-color-scheme`, or `data-theme` on `<html>`. The material itself, the clay's texture and form, light, sheen and shadows, lives in one `CLAY` object: tune it live in the [playground](https://claymorph-ui.lauroguedes.dev/playground) and apply the config it writes to your whole app with one call.
 
 ```ts
-import { CLAY, getClayEngine } from "claymorph-ui"
+import { setClay } from "claymorph-ui"
 
-Object.assign(CLAY, { pillow: 0.7, grain: 0.08 })
-getClayEngine()?.invalidateAll()
+setClay({ smears: 2, prints: 1, wall: 6 })
 ```
+
+Every element looks like real modelling clay, with thumb smears, fingerprints and a hand-rolled edge. For the smooth clay of 0.5, add `smooth` to an element, or call `setClay({ texture: 0 })` for all of them.
 
 ## Browser support
 

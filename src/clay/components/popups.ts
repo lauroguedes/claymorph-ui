@@ -56,7 +56,7 @@ function ghostOf(value: HTMLElement, text: string) {
  * the list tucks back in, which is when the new value shows.
  */
 class ClaySelect extends ClayElement {
-  static observedAttributes = ["color", "attached", "fuse"]
+  static observedAttributes = ["smooth", "color", "attached", "fuse"]
   protected readonly requires = "ui-select-trigger button"
   private observer: MutationObserver | null = null
   private attachment: Attachment | null = null
@@ -229,7 +229,7 @@ class ClaySelect extends ClayElement {
  * like Roll's bead, stays melted onto it while it's open, and tucks back in.
  */
 class ClayTooltip extends ClayElement {
-  static observedAttributes = ["color", "attached", "fuse"]
+  static observedAttributes = ["smooth", "color", "attached", "fuse"]
   protected readonly requires = "ui-tooltip-content"
   private attachment: Attachment | null = null
   private stop: (() => void) | null = null

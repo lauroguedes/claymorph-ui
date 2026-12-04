@@ -83,6 +83,29 @@ With `attached`, the dialog grows out of the button that opened it, moving like 
 </clay-dialog>
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-dialog>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-dialog smooth>
+  <ui-dialog>
+    <ui-dialog-trigger><button>Clear history</button></ui-dialog-trigger>
+    <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+    <ui-dialog-content hidden>
+      <ui-dialog-title>Clear listening history?</ui-dialog-title>
+      <ui-dialog-description>Your recommendations will start from scratch. This can't be undone.</ui-dialog-description>
+      <div class="clay-actions">
+        <clay-button smooth><ui-dialog-close><button>Keep it</button></ui-dialog-close></clay-button>
+        <clay-button smooth color="rose"><ui-dialog-close><button>Clear history</button></ui-dialog-close></clay-button>
+      </div>
+    </ui-dialog-content>
+  </ui-dialog>
+</clay-dialog>
+```
+
 ## API reference
 
 ### Attributes

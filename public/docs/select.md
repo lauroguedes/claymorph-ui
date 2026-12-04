@@ -121,6 +121,27 @@ export default function setup(root: HTMLElement) {
 }
 ```
 
+## Smooth
+
+Since 0.6 the clay looks like real modelling clay. Add `smooth` to `<clay-select>` to draw it as before: no texture, wobble or wall, and its popups follow it. `setClay({ texture: 0 })` does it for every element.
+
+### Smooth
+
+```html
+<clay-select smooth>
+  <ui-select default-value="week">
+    <ui-select-label>Period</ui-select-label>
+    <ui-select-trigger><button><ui-select-value></ui-select-value></button></ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="day">Today</ui-select-item>
+      <ui-select-item value="week">This week</ui-select-item>
+      <ui-select-item value="month">This month</ui-select-item>
+      <ui-select-item value="year">This year</ui-select-item>
+    </ui-select-content>
+  </ui-select>
+</clay-select>
+```
+
 ## API reference
 
 ### Attributes

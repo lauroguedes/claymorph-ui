@@ -18,11 +18,20 @@ Each element wears its own `--clay-color`, so a coloured card doesn't recolour t
 
 ## The material
 
-`CLAY` holds the shader's material and light: pillow, steepness, wrap, subsurface, sheen, grain, shadows and the light direction. Change it at startup, or tune it live in the [Playground](/playground) and paste the values it copies.
+`CLAY` holds the material and light every element is drawn with: the clay's texture (smears, fingerprints, pores, mottling and their size), its form (wobble, lumps, wall and the dent a press leaves), the pillow and steepness of the edges, wrap, subsurface, sheen, shadows and the light direction. Tune it live in the [Playground](/playground), copy the config it writes, and run it once at startup: `setClay` changes every element in the app at once, with only the values you pass.
 
 ```ts
-import { CLAY, getClayEngine } from "claymorph-ui"
+import { setClay } from "claymorph-ui"
 
-Object.assign(CLAY, { pillow: 0.7, grain: 0.08 })
-getClayEngine()?.invalidateAll()
+setClay({ smears: 2, prints: 1, wall: 6 })
+```
+
+## Smooth clay
+
+Since 0.6 the clay looks like real modelling clay. For the smooth clay of before, give one element `smooth`, which its popups follow, or turn the texture off everywhere with `setClay({ texture: 0 })`. Between `0` and `1`, `texture` fades the texture in; past `1` it presses deeper.
+
+```html
+<clay-button smooth>
+  <ui-button><button>Smooth</button></ui-button>
+</clay-button>
 ```
